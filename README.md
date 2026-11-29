@@ -10,7 +10,32 @@ Cross-platform desktop application (macOS, Windows, Linux) built on **Tauri v2 (
 - **Rust** (stable, Edition 2021) and **Cargo**
 - **macOS:** Xcode Command Line Tools and **Accessibility** permission in *System Settings → Privacy & Security → Accessibility*
 - **Windows:** WebView2 + Visual Studio C++ Build Tools
-- **Linux:** Tauri v2 system dependencies (`webkit2gtk`, `libayatana-appindicator3-dev`, `libxdo-dev` / X11)
+- **Linux:** Tauri v2 system dependencies (`libwebkit2gtk-4.1-dev`, `libayatana-appindicator3-dev`, `librsvg2-dev`, `libxkbcommon-dev`, `patchelf`)
+
+## Download & Install
+
+Prebuilt installers are published on the [GitHub Releases](https://github.com/dfbq91/text-cycler/releases) page:
+
+- **macOS (Apple Silicon M1–M4):** `*_aarch64.dmg`
+- **macOS (Intel):** `*_x64.dmg`
+- **Windows (x64):** `*_x64-setup.exe` (NSIS) or `*_x64_en-US.msi`
+- **Linux (x64):** `*.AppImage`, `*.deb`, or `*.rpm`
+
+> **Unsigned build notes:**
+> - **macOS:** After dragging **Text Cycler.app** to `/Applications`, if Gatekeeper blocks it, run `xattr -cr "/Applications/Text Cycler.app"` and then enable Accessibility permission in *System Settings → Privacy & Security → Accessibility*.
+> - **Windows:** If Defender SmartScreen warns on first launch, click **More info → Run anyway**.
+
+## Creating a GitHub Release
+
+The workflow in `.github/workflows/release.yml` automatically builds macOS (Apple Silicon + Intel), Windows (x64), and Linux (x64) installers and attaches them to a draft GitHub Release:
+
+1. Bump the version consistently in `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`.
+2. Commit and push a matching tag:
+   ```bash
+   git tag v0.1.0
+   git push origin v0.1.0
+   ```
+3. Wait for the **Release** workflow in GitHub Actions to finish, then review and publish the draft release.
 
 ## Main commands
 
