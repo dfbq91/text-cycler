@@ -3684,7 +3684,7 @@ dependencies = [
 
 [[package]]
 name = "text-cycler"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "enigo",
  "macos-accessibility-client",
