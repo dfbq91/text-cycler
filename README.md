@@ -16,8 +16,7 @@ Cross-platform desktop application (macOS, Windows, Linux) built on **Tauri v2 (
 
 Prebuilt installers are published on the [GitHub Releases](https://github.com/dfbq91/text-cycler/releases) page:
 
-- **macOS (Apple Silicon M1–M4):** `*_aarch64.dmg`
-- **macOS (Intel):** `*_x64.dmg`
+- **macOS (Apple Silicon & Intel):** `*_universal.dmg`
 - **Windows (x64):** `*_x64-setup.exe` (NSIS) or `*_x64_en-US.msi`
 - **Linux (x64):** `*.AppImage`, `*.deb`, or `*.rpm`
 
@@ -27,7 +26,7 @@ Prebuilt installers are published on the [GitHub Releases](https://github.com/df
 
 ## Creating a GitHub Release
 
-The workflow in `.github/workflows/release.yml` automatically builds macOS (Apple Silicon + Intel), Windows (x64), and Linux (x64) installers and attaches them to a draft GitHub Release:
+The workflow in `.github/workflows/release.yml` automatically builds macOS (Universal: Apple Silicon + Intel), Windows (x64), and Linux (x64) installers and attaches them to a draft GitHub Release:
 
 1. Bump the version consistently in `package.json`, `src-tauri/Cargo.toml`, and `src-tauri/tauri.conf.json`.
 2. Commit and push a matching tag:
