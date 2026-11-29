@@ -40,6 +40,10 @@ pub fn run() {
         )
         .manage(TrayMenuState::default())
         .setup(|app| {
+            // Hide the app from the macOS Dock and app switcher so it lives in the menu bar only.
+            #[cfg(target_os = "macos")]
+            app.set_activation_policy(tauri::ActivationPolicy::Accessory);
+
             let handle = app.handle();
             let mut config = load_persisted_config(handle);
             if let Ok(os_autostart) = handle.autolaunch().is_enabled() {

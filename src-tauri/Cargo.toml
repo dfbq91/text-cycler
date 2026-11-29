@@ -1,6 +1,6 @@
 [package]
 name = "text-cycler"
-version = "0.1.1"
+version = "0.1.2"
 description = "Cross-platform desktop utility to cycle selected text through configurable case and format transformations"
 authors = ["Text Cycler"]
 edition = "2021"
