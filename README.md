@@ -2,6 +2,8 @@
 
 Cross-platform desktop application (macOS, Windows, Linux) built on **Tauri v2 (Rust)** and **React 19 + TypeScript + Tailwind CSS**. It lets you select text in any OS window and press a global shortcut to cycle through configurable transformations while always preserving exact reversibility back to the original text (`N + 1`).
 
+![Text Cycler Demo](assets/demo.gif)
+
 ## Prerequisites
 
 - **Node.js** 20+ and **npm**
