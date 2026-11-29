@@ -36,7 +36,7 @@ pub fn prompt_and_open_accessibility_settings() -> Result<(), String> {
         std::process::Command::new("open")
             .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
             .spawn()
-            .map_err(|e| format!("No se pudo abrir Ajustes del Sistema: {e}"))?;
+            .map_err(|e| format!("Could not open System Settings: {e}"))?;
         Ok(())
     }
     #[cfg(not(target_os = "macos"))]

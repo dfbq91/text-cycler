@@ -29,9 +29,9 @@ impl Default for TrayMenuState {
 
 pub fn toggle_label(enabled: bool) -> &'static str {
     if enabled {
-        "Pausar atajo"
+        "Pause shortcut"
     } else {
-        "Reanudar atajo"
+        "Resume shortcut"
     }
 }
 
@@ -58,7 +58,7 @@ pub fn setup_tray(app: &AppHandle, initial_enabled: bool) -> tauri::Result<()> {
     let open_item = MenuItem::with_id(
         app,
         MENU_OPEN_SETTINGS,
-        "Abrir configuración",
+        "Open settings",
         true,
         None::<&str>,
     )?;
@@ -70,7 +70,7 @@ pub fn setup_tray(app: &AppHandle, initial_enabled: bool) -> tauri::Result<()> {
         None::<&str>,
     )?;
     let separator = PredefinedMenuItem::separator(app)?;
-    let quit_item = MenuItem::with_id(app, MENU_QUIT, "Salir", true, None::<&str>)?;
+    let quit_item = MenuItem::with_id(app, MENU_QUIT, "Quit", true, None::<&str>)?;
 
     let menu = Menu::with_items(app, &[&open_item, &toggle_item, &separator, &quit_item])?;
 

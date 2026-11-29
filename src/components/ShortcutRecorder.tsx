@@ -45,12 +45,12 @@ function validateCandidate(
   primaryKey: string
 ): string | null {
   if (mods.length === 0) {
-    return "Incluye al menos un modificador (Ctrl/Cmd, Alt/Option o Shift) más una tecla principal.";
+    return "Include at least one modifier (Ctrl/Cmd, Alt/Option, or Shift) plus a primary key.";
   }
 
   const isFunctionKey = /^F([1-9]|1[0-2])$/.test(primaryKey);
   if (mods.length === 1 && mods[0] === "Shift" && !isFunctionKey) {
-    return "Agrega Ctrl/Cmd o Alt/Option junto con Shift para no interferir al escribir.";
+    return "Add Ctrl/Cmd or Alt/Option along with Shift to avoid interfering with typing.";
   }
 
   const combo = [...mods, primaryKey].join("+").toUpperCase();
@@ -70,7 +70,7 @@ function validateCandidate(
     "ALT+F4",
   ]);
   if (reserved.has(combo)) {
-    return "Esta combinación está reservada por el sistema operativo o entra en conflicto con Copiar/Pegar.";
+    return "This combination is reserved by the operating system or conflicts with Copy/Paste.";
   }
 
   return null;
@@ -146,7 +146,7 @@ export function ShortcutRecorder({
         setFeedback({
           kind: "error",
           message:
-            "Usa una letra, número o tecla de función (F1–F12) como tecla principal.",
+            "Use a letter, number, or function key (F1–F12) as the primary key.",
         });
         await stopRecording(true);
         return;
@@ -167,7 +167,7 @@ export function ShortcutRecorder({
         await onCommitShortcut(candidate);
         setFeedback({
           kind: "success",
-          message: "Atajo global registrado y guardado.",
+          message: "Global shortcut registered and saved.",
         });
       } catch (err) {
         setFeedback({
@@ -177,7 +177,7 @@ export function ShortcutRecorder({
               ? err
               : err instanceof Error
                 ? err.message
-                : "No se pudo registrar el atajo.",
+                : "Could not register shortcut.",
         });
       } finally {
         setSaving(false);
@@ -219,7 +219,7 @@ export function ShortcutRecorder({
       await onResetDefault();
       setFeedback({
         kind: "success",
-        message: "Atajo restaurado al valor por defecto.",
+        message: "Shortcut restored to default.",
       });
     } catch (err) {
       setFeedback({
@@ -227,7 +227,7 @@ export function ShortcutRecorder({
         message:
           typeof err === "string"
             ? err
-            : "No se pudo restaurar el atajo por defecto.",
+            : "Could not restore default shortcut.",
       });
     } finally {
       setSaving(false);
@@ -246,7 +246,7 @@ export function ShortcutRecorder({
         <div className="flex items-center gap-1.5">
           <Keyboard className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
           <h2 className="text-[12px] font-semibold tracking-tight text-zinc-800 dark:text-zinc-200">
-            Atajo de teclado global
+            Global keyboard shortcut
           </h2>
         </div>
         <div className="flex items-center gap-1.5">
@@ -260,17 +260,17 @@ export function ShortcutRecorder({
                 : "bg-indigo-600 text-white hover:bg-indigo-700 dark:bg-indigo-500 dark:hover:bg-indigo-400"
             }`}
           >
-            {recording ? "Cancelar" : "Cambiar atajo"}
+            {recording ? "Cancel" : "Change shortcut"}
           </button>
           <button
             type="button"
             disabled={saving || isDefault}
             onClick={handleReset}
-            title="Restaurar por defecto"
+            title="Restore default"
             className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2 py-1 text-[11px] font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 disabled:cursor-not-allowed disabled:opacity-40 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
             <RotateCcw className="h-3 w-3" />
-            Por defecto
+            Default
           </button>
         </div>
       </div>
@@ -279,7 +279,7 @@ export function ShortcutRecorder({
         type="button"
         disabled={saving}
         onClick={() => (recording ? stopRecording(true) : startRecording())}
-        aria-label="Atajo de teclado"
+        aria-label="Keyboard shortcut"
         className={`flex w-full items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-center transition ${
           recording
             ? "border-indigo-500 bg-indigo-50/70 ring-2 ring-indigo-500/25 dark:border-indigo-400 dark:bg-indigo-950/40 dark:ring-indigo-400/20"
@@ -298,12 +298,12 @@ export function ShortcutRecorder({
                 </span>
               ))}
               <span className="animate-pulse text-[11.5px] font-medium text-indigo-600 dark:text-indigo-300">
-                tecla...
+                key...
               </span>
             </div>
           ) : (
             <span className="animate-pulse text-[11.5px] font-medium text-indigo-600 dark:text-indigo-300">
-              Grabando... presiona tu combinación (Esc para cancelar)
+              Recording... press your combination (Esc to cancel)
             </span>
           )
         ) : (

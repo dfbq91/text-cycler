@@ -1,41 +1,41 @@
 # Text Cycler (Tauri v2 + Rust)
 
-Aplicación de escritorio multiplataforma (macOS, Windows, Linux) construida sobre **Tauri v2 (Rust)** y **React 19 + TypeScript + Tailwind CSS**. Permite seleccionar texto en cualquier ventana del sistema operativo y presionar un atajo global para ciclar entre transformaciones configurables manteniendo siempre la reversibilidad exacta hacia el texto original (`N + 1`).
+Cross-platform desktop application (macOS, Windows, Linux) built on **Tauri v2 (Rust)** and **React 19 + TypeScript + Tailwind CSS**. It lets you select text in any OS window and press a global shortcut to cycle through configurable transformations while always preserving exact reversibility back to the original text (`N + 1`).
 
-## Requisitos previos
+## Prerequisites
 
-- **Node.js** 20+ y **npm**
-- **Rust** (stable, Edition 2021) y **Cargo**
-- **macOS:** Xcode Command Line Tools y permiso de **Accesibilidad** en *Ajustes del Sistema → Privacidad y seguridad → Accesibilidad*
+- **Node.js** 20+ and **npm**
+- **Rust** (stable, Edition 2021) and **Cargo**
+- **macOS:** Xcode Command Line Tools and **Accessibility** permission in *System Settings → Privacy & Security → Accessibility*
 - **Windows:** WebView2 + Visual Studio C++ Build Tools
-- **Linux:** dependencias de sistema de Tauri v2 (`webkit2gtk`, `libayatana-appindicator3-dev`, `libxdo-dev` / X11)
+- **Linux:** Tauri v2 system dependencies (`webkit2gtk`, `libayatana-appindicator3-dev`, `libxdo-dev` / X11)
 
-## Comandos principales
+## Main commands
 
 ```bash
-# Instalar dependencias del frontend
+# Install frontend dependencies
 npm install
 
-# Ejecutar en modo desarrollo (Tauri v2 + Vite HMR)
+# Run in development mode (Tauri v2 + Vite HMR)
 npm run tauri dev
 
-# Compilar bundle de producción para tu sistema operativo
+# Build production bundle for your operating system
 npm run tauri build
 
-# Ejecutar tests unitarios del motor de transformaciones y ciclo (Rust)
+# Run unit tests for the transformation and cycle engine (Rust)
 cd src-tauri && cargo test
 
-# Verificar TypeScript y bundle del frontend
+# Verify TypeScript and frontend bundle
 npm run build
 ```
 
-## Atajo global por defecto
+## Default global shortcut
 
 - **macOS:** `⌘ Cmd + ⌥ Option + ⇧ Shift + T` (`Super+Alt+Shift+T`)
 - **Windows / Linux:** `Ctrl + Alt + Shift + T` (`Ctrl+Alt+Shift+T`)
 
-## Consideraciones por plataforma
+## Platform notes
 
-- **macOS:** La app verifica `AXIsProcessTrusted()` al iniciar y muestra un banner directo para abrir *Ajustes del Sistema → Privacidad y seguridad → Accesibilidad* si falta el permiso.
-- **Windows:** Usa esperas deterministas (`35 ms` post-Copy, `40 ms` pre-Paste) y liberación lógica de modificadores antes de inyectar `Ctrl+C` / `Ctrl+V`.
-- **Linux:** Soporte completo en **X11** y **XWayland**. En compositores **Wayland** modernos, los atajos globales y la inyección de teclado están restringidos por el compositor; utiliza el portal `org.freedesktop.portal.GlobalShortcuts` cuando esté disponible en el entorno.
+- **macOS:** The app checks `AXIsProcessTrusted()` on startup and displays a direct banner to open *System Settings → Privacy & Security → Accessibility* if permission is missing.
+- **Windows:** Uses deterministic delays (`35 ms` post-Copy, `40 ms` pre-Paste) and logical modifier release before injecting `Ctrl+C` / `Ctrl+V`.
+- **Linux:** Full support on **X11** and **XWayland**. On modern **Wayland** compositors, global shortcuts and keyboard injection are restricted by the compositor; use the `org.freedesktop.portal.GlobalShortcuts` portal when available in your environment.

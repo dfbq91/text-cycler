@@ -36,11 +36,11 @@ export interface TransformMeta {
 }
 
 export const TRANSFORM_META: Record<TransformId, TransformMeta> = {
-  no_spaces: { id: "no_spaces", label: "Sin espacios", isCodeStyle: false },
+  no_spaces: { id: "no_spaces", label: "No spaces", isCodeStyle: false },
   camel_case: { id: "camel_case", label: "camelCase", isCodeStyle: true },
   title_case: {
     id: "title_case",
-    label: "Capitalizar palabras",
+    label: "Title Case",
     isCodeStyle: false,
   },
   snake_case: { id: "snake_case", label: "snake_case", isCodeStyle: true },
@@ -53,7 +53,7 @@ export const TRANSFORM_META: Record<TransformId, TransformMeta> = {
   },
 };
 
-export const PREVIEW_SAMPLE = "año nuevo";
+export const PREVIEW_SAMPLE = "new year";
 
 export const DEFAULT_CONFIG: AppConfig = {
   enabled: true,

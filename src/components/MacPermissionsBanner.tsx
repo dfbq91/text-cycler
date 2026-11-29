@@ -24,9 +24,9 @@ export function MacPermissionsBanner({
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
         <div className="min-w-0 flex-1 space-y-1.5">
           <p className="text-[11.5px] leading-snug">
-            <span className="font-semibold">Permiso de Accesibilidad requerido.</span>{" "}
-            Activa Text Cycler en Ajustes del Sistema → Privacidad y seguridad →
-            Accesibilidad para emitir ⌘C / ⌘V.
+            <span className="font-semibold">Accessibility permission required.</span>{" "}
+            Enable Text Cycler in System Settings → Privacy &amp; Security →
+            Accessibility to send ⌘C / ⌘V.
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -35,7 +35,7 @@ export function MacPermissionsBanner({
               className="inline-flex items-center gap-1 rounded-md bg-amber-600 px-2.5 py-1 text-[11px] font-medium text-white shadow-xs transition hover:bg-amber-700 active:scale-[0.98] dark:bg-amber-500 dark:text-zinc-950 dark:hover:bg-amber-400"
             >
               <ExternalLink className="h-3 w-3" />
-              Abrir Ajustes
+              Open Settings
             </button>
             <button
               type="button"
@@ -46,7 +46,7 @@ export function MacPermissionsBanner({
               <RefreshCw
                 className={`h-3 w-3 ${checking ? "animate-spin" : ""}`}
               />
-              Verificar
+              Check
             </button>
           </div>
         </div>

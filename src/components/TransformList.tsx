@@ -71,7 +71,7 @@ function SortableTransformRow({
     >
       <button
         type="button"
-        aria-label={`Reordenar ${meta.label}`}
+        aria-label={`Reorder ${meta.label}`}
         className="flex h-6 w-5 shrink-0 cursor-grab items-center justify-center rounded text-zinc-400 hover:bg-zinc-100 hover:text-zinc-600 active:cursor-grabbing dark:text-zinc-500 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
         {...attributes}
         {...listeners}
@@ -83,7 +83,7 @@ function SortableTransformRow({
         type="button"
         role="checkbox"
         aria-checked={item.enabled}
-        aria-label={`Incluir ${meta.label}`}
+        aria-label={`Include ${meta.label}`}
         onClick={() => onToggle(item.id)}
         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition ${
           item.enabled
@@ -168,11 +168,11 @@ export function TransformList({
         <div className="flex items-center gap-1.5">
           <ListOrdered className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
           <h2 className="text-[12px] font-semibold tracking-tight text-zinc-800 dark:text-zinc-200">
-            Secuencia de transformaciones
+            Transformation sequence
           </h2>
         </div>
         <span className="text-[10.5px] text-zinc-500 dark:text-zinc-400">
-          Ejemplo:{" "}
+          Example:{" "}
           <span className="font-mono text-zinc-700 dark:text-zinc-300">
             &ldquo;{PREVIEW_SAMPLE}&rdquo;
           </span>
@@ -209,14 +209,14 @@ export function TransformList({
         >
           <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
           <span>
-            Selecciona al menos una transformación. Con la lista vacía, el atajo
-            no modificará texto.
+            Select at least one transformation. With an empty list, the shortcut
+            will not modify text.
           </span>
         </div>
       ) : (
         <div className="mt-2.5 rounded-lg bg-zinc-100/90 px-2.5 py-2 text-[10.5px] leading-relaxed text-zinc-600 dark:bg-zinc-950/60 dark:text-zinc-400">
           <span className="font-semibold text-zinc-700 dark:text-zinc-300">
-            Ciclo actual:{" "}
+            Current cycle:{" "}
           </span>
           {enabledItems.map((item) => (
             <span key={item.id}>
@@ -227,7 +227,7 @@ export function TransformList({
             </span>
           ))}
           <span className="font-medium text-indigo-700 dark:text-indigo-300">
-            [Texto original]
+            [Original text]
           </span>
         </div>
       )}

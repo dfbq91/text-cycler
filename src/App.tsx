@@ -109,7 +109,7 @@ export default function App() {
           setGlobalError(
             typeof err === "string"
               ? err
-              : "No se pudo cargar la configuración."
+              : "Could not load configuration."
           );
         }
       }
@@ -186,7 +186,7 @@ export default function App() {
             ? err
             : err instanceof Error
               ? err.message
-              : "Error al guardar la configuración."
+              : "Error saving configuration."
         );
       }
     },
@@ -233,7 +233,7 @@ export default function App() {
                 }`}
               />
               <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-                {config.enabled ? "Activo en segundo plano" : "Pausado"}
+                {config.enabled ? "Active in background" : "Paused"}
               </span>
             </div>
           </div>
@@ -247,13 +247,13 @@ export default function App() {
                 : "text-zinc-500 dark:text-zinc-400"
             }`}
           >
-            {config.enabled ? "Activo" : "Pausado"}
+            {config.enabled ? "Active" : "Paused"}
           </span>
           <button
             type="button"
             role="switch"
             aria-checked={config.enabled}
-            aria-label="Activar o pausar Text Cycler"
+            aria-label="Enable or pause Text Cycler"
             onClick={() => void persistUpdate({ enabled: !config.enabled })}
             className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 ${
               config.enabled
@@ -307,15 +307,15 @@ export default function App() {
           <div className="mb-1 flex items-center gap-1.5">
             <SlidersHorizontal className="h-3.5 w-3.5 text-indigo-600 dark:text-indigo-400" />
             <h2 className="text-[12px] font-semibold tracking-tight text-zinc-800 dark:text-zinc-200">
-              Opciones generales
+              General options
             </h2>
           </div>
 
           <div className="divide-y divide-zinc-200/70 dark:divide-zinc-800/80">
             <ToggleRow
               id="opt-normalize"
-              label="Normalizar acentos y caracteres especiales"
-              description="á → a, ñ → n, ü → u y elimina puntuación residual"
+              label="Normalize accents and special characters"
+              description="á → a, ñ → n, ü → u and removes residual punctuation"
               checked={config.normalize_special_chars}
               onChange={(checked) =>
                 void persistUpdate({ normalize_special_chars: checked })
@@ -323,8 +323,8 @@ export default function App() {
             />
             <ToggleRow
               id="opt-autostart"
-              label="Iniciar automáticamente con el sistema"
-              description="Ejecuta Text Cycler al iniciar sesión"
+              label="Start automatically with system"
+              description="Launch Text Cycler at login"
               checked={config.autostart}
               onChange={(checked) =>
                 void persistUpdate({ autostart: checked })
@@ -332,8 +332,8 @@ export default function App() {
             />
             <ToggleRow
               id="opt-restore-clipboard"
-              label="Restaurar portapapeles después de transformar"
-              description="Conserva tu contenido previo tras 150 ms"
+              label="Restore clipboard after transforming"
+              description="Preserves your previous content after 150 ms"
               checked={config.restore_clipboard}
               onChange={(checked) =>
                 void persistUpdate({ restore_clipboard: checked })

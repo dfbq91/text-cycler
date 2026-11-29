@@ -16,7 +16,7 @@ pub const SETTINGS_STORE_FILE: &str = "settings.json";
 pub const CONFIG_STORE_KEY: &str = "config";
 
 const SHORTCUT_CONFLICT_MSG: &str =
-    "Este atajo ya está en uso por otra aplicación o por el sistema operativo. Elige otra combinación.";
+    "This shortcut is already in use by another application or the operating system. Choose another combination.";
 
 #[derive(Debug, Clone, Serialize)]
 pub struct PlatformInfo {
@@ -29,11 +29,11 @@ pub struct PlatformInfo {
 pub fn parse_and_validate_shortcut(raw: &str) -> Result<Shortcut, String> {
     let trimmed = raw.trim();
     if trimmed.is_empty() {
-        return Err("El atajo no puede estar vacío.".to_string());
+        return Err("Shortcut cannot be empty.".to_string());
     }
 
     let shortcut = Shortcut::from_str(trimmed).map_err(|_| {
-        "Combinación de teclas no válida. Usa al menos un modificador y una tecla principal."
+        "Invalid key combination. Use at least one modifier and a primary key."
             .to_string()
     })?;
 
@@ -42,7 +42,7 @@ pub fn parse_and_validate_shortcut(raw: &str) -> Result<Shortcut, String> {
 
     if mods.is_empty() {
         return Err(
-            "El atajo debe incluir al menos un modificador (Ctrl/Cmd, Alt/Option o Shift) más una tecla principal."
+            "The shortcut must include at least one modifier (Ctrl/Cmd, Alt/Option, or Shift) plus a primary key."
                 .to_string(),
         );
     }
@@ -105,7 +105,7 @@ pub fn parse_and_validate_shortcut(raw: &str) -> Result<Shortcut, String> {
 
     if !is_letter_or_digit && !is_function_key {
         return Err(
-            "La tecla principal debe ser una letra, un número o una tecla de función (F1–F12)."
+            "The primary key must be a letter, a number, or a function key (F1–F12)."
                 .to_string(),
         );
     }
@@ -113,7 +113,7 @@ pub fn parse_and_validate_shortcut(raw: &str) -> Result<Shortcut, String> {
     // Shift alone + letter/digit breaks normal uppercase typing.
     if mods == Modifiers::SHIFT && !is_function_key {
         return Err(
-            "Agrega Ctrl/Cmd o Alt/Option junto con Shift para no interferir al escribir texto."
+            "Add Ctrl/Cmd or Alt/Option along with Shift to avoid interfering with typing text."
                 .to_string(),
         );
     }
@@ -135,7 +135,7 @@ pub fn parse_and_validate_shortcut(raw: &str) -> Result<Shortcut, String> {
 
     if is_reserved_os {
         return Err(
-            "Esta combinación está reservada por el sistema operativo o entra en conflicto con Copiar/Pegar."
+            "This combination is reserved by the operating system or conflicts with Copy/Paste."
                 .to_string(),
         );
     }
@@ -147,13 +147,13 @@ pub fn parse_and_validate_shortcut(raw: &str) -> Result<Shortcut, String> {
 pub fn persist_config(app: &AppHandle, config: &AppConfig) -> Result<(), String> {
     let store = app
         .store(SETTINGS_STORE_FILE)
-        .map_err(|e| format!("No se pudo abrir settings.json: {e}"))?;
+        .map_err(|e| format!("Could not open settings.json: {e}"))?;
     let val = serde_json::to_value(config)
-        .map_err(|e| format!("Error al serializar configuración: {e}"))?;
+        .map_err(|e| format!("Error serializing configuration: {e}"))?;
     store.set(CONFIG_STORE_KEY, val);
     store
         .save()
-        .map_err(|e| format!("No se pudo guardar settings.json: {e}"))?;
+        .map_err(|e| format!("Could not save settings.json: {e}"))?;
     Ok(())
 }
 
@@ -274,7 +274,7 @@ pub fn save_config(
         };
         if let Err(err) = autostart_result {
             return Err(format!(
-                "No se pudo actualizar el inicio automático del sistema: {err}"
+                "Could not update system autostart: {err}"
             ));
         }
     }
