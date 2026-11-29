@@ -1,0 +1,30 @@
+[package]
+name = "text-cycler"
+version = "0.1.0"
+description = "Cross-platform desktop utility to cycle selected text through configurable case and format transformations"
+authors = ["Text Cycler"]
+edition = "2021"
+
+[lib]
+name = "text_cycler_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-store = "2"
+tauri-plugin-autostart = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["sync", "time", "macros", "rt"] }
+enigo = "0.6"
+unicode-normalization = "0.1"
+unicode-segmentation = "1"
+unicode-general-category = "1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+macos-accessibility-client = "0.0.2"
